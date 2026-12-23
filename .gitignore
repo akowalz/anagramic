@@ -29,6 +29,10 @@ dist-ssr
 # Personal notes
 todo.md
 
+# Wrangler (Cloudflare)
+.wrangler/
+.dev.vars*
+
 # Playwright
 /test-results/
 /playwright-report/

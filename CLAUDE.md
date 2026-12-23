@@ -11,19 +11,27 @@ in their browser. There is no backend, and the only thing persisted is which
 tutorial hints have been learned (in `localStorage`, see `src/lib/hints.ts`).
 Don't store anything else on the device without asking.
 
-The app is deployed using Vercel, pushing to main deploys. Agents are allowed to
-deploy the app and push to main, if approval is given by the user.
+The app is served as static files by Cloudflare Workers, with no Worker code (see
+`wrangler.jsonc`, and `public/_headers` for response headers). Pushing to main
+does not deploy. Deploys are run by hand and upload whatever is checked out:
+
+- `npm run deploy:staging` — https://anagramic.alexkowalczuk.dev, from any branch
+- `npm run deploy` — https://anagramic.net, only from an up-to-date, clean main
+
+Agents are allowed to deploy the app and push to main, if approval is given by
+the user. Wrangler is run through `npx` at a version pinned in `package.json`
+(`npm run wrangler -- <command>`), so it isn't a dependency.
 
 To see the tutorial hints again while working locally, set
 `RESET_HINTS_ON_LOAD` in `src/lib/hints.ts` to true (it forgets learned hints on
 every reload). Keep it false in commits: the tutorial tests check that learned
 hints stay learned, so they'll fail if it's left on.
 
-**Always run the tests before deploying.** Before pushing to main, run the type
+**Always run the tests before deploying.** Before deploying to production, run the type
 check, lint, the format check, the unit tests and the UI tests (`npx tsc -b`,
 `npm run lint`, `npm run format:check`, `npx vitest run`, `npm run test:ui`),
-and only push if they all pass. Nothing
-else runs them: Vercel deploys whatever is pushed.
+and only deploy if they all pass. Nothing
+else runs them: `npm run deploy` uploads whatever is checked out.
 
 The app is primarily designed to be used on mobile, but it also looks nice on
 desktops. It's designed to look good on basically any screen size.

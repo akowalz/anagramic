@@ -12,6 +12,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview",
+    "wrangler": "npx --yes wrangler@4.176.0",
+    "deploy": "npm run build && npm run wrangler -- deploy --env=\"\"",
+    "deploy:staging": "npm run build && npm run wrangler -- deploy --env=staging",
     "test": "vitest",
     "test:ui": "playwright test"
   },

@@ -34,8 +34,17 @@ npm run test:ui     # UI tests in Chrome (Playwright)
 
 ## Deploying
 
-Pushing to `main` deploys to production on Vercel, and nothing runs the tests
-first. Always run the type check, lint and both test suites before pushing:
+The site is static files served by Cloudflare Workers (see `wrangler.jsonc`).
+Deploys are run by hand, and pushing to `main` doesn't deploy:
+
+```
+npm run deploy:staging    # https://anagramic.alexkowalczuk.dev
+npm run deploy            # https://anagramic.net
+```
+
+Both build and upload whatever is checked out. Nothing runs the tests first, so
+always run the type check, lint and both test suites before deploying to
+production:
 
 ```
 npx tsc -b && npm run lint && npx vitest run && npm run test:ui
